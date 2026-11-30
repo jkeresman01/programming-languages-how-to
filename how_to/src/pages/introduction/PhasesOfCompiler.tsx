@@ -77,16 +77,15 @@ export default function PhasesOfCompiler() {
       <SyntaxTree />
 
       <p>
-        Suppose we interpret the nodes labeled 1, 2, and 3 as the usual decimal
-        notation for numbers, and the nodes labeled + and * as the sum and
-        product of the values of their subnodes. Then the root of the tree
-        stands for <code>1 + 2 * 3 = 7</code>. But there are many other possible
-        meanings for this tree. If * stands for exponentiation rather than
-        multiplication, the meaning changes, if the numerals 1, 2, 3 are in
-        decimal notation, the meaning changes, if odd integers stand for even
-        truth value true and odd integers stand for truth value false the
-        changes. This tree could even represent arbitrary encoding for a
-        particular object of interest, such as a person or a book.
+        Suppose we interpret the nodes labeled 4, 2, and 3 as the usual decimal
+        notation for numbers, and the nodes labeled + and * as the sum and product of
+        the values of their subnodes. Then the root of the tree stands for <code>4 + 2 *
+        3 = 10</code>. But there are many other possible meanings for this tree. If *
+        stands for exponentiation rather than multiplication, the meaning changes,
+        if the numerals 4, 2, 3 are in decimal notation, the meaning changes, if odd
+        integers stand for truth value true and odd integers stand for truth value
+        false the meaning changes. This tree could even represent arbitrary encoding
+        for a particular object of interest, such as a person or a book.
       </p>
 
       <p>
@@ -168,17 +167,16 @@ export default function PhasesOfCompiler() {
       </Callout>
 
       <p>
-        So just listen, she was mindblowing, smoking hot, and beauty is
-        subjective btw, but the phases are three. The <strong>front end</strong>{' '}
-        is usually specific to the source language: here we figure out what the
-        poet was trying to say. In the <strong>middle end</strong>, now that we
-        understand the poet, we can rephrase a bit while keeping the same
-        meaning, which is where optimizations live: constant folding, loop
-        unrolling and so on. Finally the
-        <strong> back end</strong>: everything is optimized, so we generate
-        machine instructions, either bytecode or code for a specific chip (x86,
-        ARM...). We go back from poetry to reality, pure logic and instructions.
-        Of course it's more complex than that, but let's leave it there.
+        So just listen, she was mindblowing, smoking hot, and beauty is subjective
+        btw, but the phases are three. The <strong>front end</strong>{' '} is usually
+        specific to the source language: here we figure out what the poet was trying
+        to say. In the <strong>middle end</strong>, now that we understand the poet, we
+        can rephrase a bit while keeping the same meaning, which is where optimizations
+        live: constant folding, loop unrolling and so on. Finally the <strong> back
+        end</strong>: everything is optimized, so we generate machine instructions,
+        either bytecode or code for a specific chip (x86, ARM...). We go back from
+        poetry to reality, pure logic and instructions.  Of course it's more complex
+        than that, but let's leave it there.
       </p>
 
       <Callout type="note">
@@ -296,7 +294,7 @@ diana                        -> identifier
         The parser takes the flat list of tokens and gives it structure. It
         builds a tree out of them, usually called a syntax tree, where each node
         is a piece of the program and its children are the pieces it's made of.
-        Take <code>1 + 2 * 3</code>. A flat list of tokens doesn't say whether
+        Take <code>4 + 2 * 3</code>. A flat list of tokens doesn't say whether
         to add or multiply first, but the tree does:
       </p>
 

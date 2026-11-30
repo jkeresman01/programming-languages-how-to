@@ -9,17 +9,17 @@ type TreeNode = {
 const ACCENT = '#a848e5';
 const R = 20;
 
-// Simplified syntax tree for: 1 + 2 * 3
+// Simplified syntax tree for: 4 + 2 * 3
 const nodes: TreeNode[] = [
   { id: 'plus', label: '+', x: 170, y: 40, operator: true },
-  { id: 'one', label: '1', x: 90, y: 120 },
+  { id: 'four', label: '4', x: 90, y: 120 },
   { id: 'star', label: '*', x: 250, y: 120, operator: true },
   { id: 'two', label: '2', x: 200, y: 200 },
   { id: 'three', label: '3', x: 300, y: 200 },
 ];
 
 const edges: [string, string][] = [
-  ['plus', 'one'],
+  ['plus', 'four'],
   ['plus', 'star'],
   ['star', 'two'],
   ['star', 'three'],
@@ -33,7 +33,7 @@ export default function SyntaxTree() {
       <svg
         viewBox="0 0 360 240"
         role="img"
-        aria-label="Syntax tree for 1 + 2 * 3: the plus node has children 1 and a multiplication node, which has children 2 and 3"
+        aria-label="Syntax tree for 4 + 2 * 3: the plus node has children 4 and a multiplication node, which has children 2 and 3"
         style={{
           width: '100%',
           maxWidth: 360,
