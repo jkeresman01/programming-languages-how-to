@@ -130,6 +130,11 @@ export default function PhasesOfCompiler() {
         meaning of the expression.{' '}
       </p>
 
+      <p style={{ fontSize: '0.9rem', fontStyle: 'italic', opacity: 0.7 }}>
+        &mdash; Franklyn Turbak and David Gifford with Mark Sheldon <em>Design Concepts
+        in Programming Languages</em>
+      </p>
+
       <h1>Phases of a compiler/interpreter</h1>
 
       <p>
