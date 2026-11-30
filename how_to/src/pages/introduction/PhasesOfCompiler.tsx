@@ -95,7 +95,7 @@ export default function PhasesOfCompiler() {
         abstract structure of a phrase and its meaning.
       </p>
 
-      <h2>Pragramatics</h2>
+      <h2>Pragmatics</h2>
 
       <p>
         Whereas semantics deals with what a phrase means, pragmatics focuses on
