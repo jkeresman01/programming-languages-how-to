@@ -40,16 +40,17 @@ export default function PhasesOfCompiler() {
       </Callout>
 
       <p>
-        So just listen, she was mindblowing, smoking hot, and beauty is subjective
-        btw, but the phases are three. The <strong>front end</strong>{' '} is usually
-        specific to the source language: here we figure out what the poet was trying
-        to say. In the <strong>middle end</strong>, now that we understand the poet, we
-        can rephrase a bit while keeping the same meaning, which is where optimizations
-        live: constant folding, loop unrolling and so on. Finally the <strong> back
-        end</strong>: everything is optimized, so we generate machine instructions,
-        either bytecode or code for a specific chip (x86, ARM...). We go back from
-        poetry to reality, pure logic and instructions.  Of course it's more complex
-        than that, but let's leave it there.
+        So just listen, she was mindblowing, smoking hot, and beauty is
+        subjective btw, but the phases are three. The <strong>front end</strong>{' '}
+        is usually specific to the source language: here we figure out what the
+        poet was trying to say. In the <strong>middle end</strong>, now that we
+        understand the poet, we can rephrase a bit while keeping the same
+        meaning, which is where optimizations live: constant folding, loop
+        unrolling and so on. Finally the <strong> back end</strong>: everything
+        is optimized, so we generate machine instructions, either bytecode or
+        code for a specific chip (x86, ARM...). We go back from poetry to
+        reality, pure logic and instructions. Of course it's more complex than
+        that, but let's leave it there.
       </p>
 
       <Callout type="note">

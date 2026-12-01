@@ -27,7 +27,7 @@ export const chapters: { title: string; items: ChapterPage[] }[] = [
       { label: 'Compiler pipeline', path: '/introduction/phases-of-compiler' },
       { label: 'Grammar & parsing', path: '/options/introduction' },
       { label: 'Implementation options', path: '/introduction/shortcuts' },
-      ],
+    ],
   },
   {
     title: 'Interpreters',
@@ -68,7 +68,7 @@ export const chapters: { title: string; items: ChapterPage[] }[] = [
         description:
           'Implement the second interpreter and compare its design with the Java version.',
       },
-      ],
+    ],
   },
   {
     title: 'Transpiler',
@@ -87,7 +87,7 @@ export const chapters: { title: string; items: ChapterPage[] }[] = [
         description:
           'Translate source constructs into target-language code and handle generated-code errors.',
       },
-      ],
+    ],
   },
   {
     title: 'Compiler',

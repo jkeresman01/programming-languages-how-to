@@ -187,8 +187,8 @@ function gen(sym, i, j) {                        # Print random phrase derived f
 
       <p>
         Arithmetic with <code>+</code>, <code>-</code>, <code>*</code> and{' '}
-        <code>/</code> are a great starting example, because it forces us to deal
-        with precedence and associativity. Here is a grammar for it:
+        <code>/</code> are a great starting example, because it forces us to
+        deal with precedence and associativity. Here is a grammar for it:
       </p>
 
       <CodeBlock
@@ -274,7 +274,6 @@ factor -> number
         </p>
 
         <PrecedenceDiagram />
-
       </Callout>
 
       <CodeBlock
@@ -313,11 +312,11 @@ factor -> number
 
       <p>
         The rule <code>expr -&gt; expr + term</code> refers to itself on the
-        left, and a recursive descent parser can't follow that directly. It would
-        call itself forever without consuming a single token. The fix is to turn
-        the recursion into a loop: parse one <code>term</code>, then, as long as
-        the next token is <code>+</code> or <code>-</code>, consume it and parse
-        another. The loop also gives us left associativity for free.
+        left, and a recursive descent parser can't follow that directly. It
+        would call itself forever without consuming a single token. The fix is
+        to turn the recursion into a loop: parse one <code>term</code>, then, as
+        long as the next token is <code>+</code> or <code>-</code>, consume it
+        and parse another. The loop also gives us left associativity for free.
       </p>
 
       <CodeBlock
@@ -359,10 +358,10 @@ factor -> number
       <p>
         If the current token looks like a number, we return it and move on. If
         it's an opening parenthesis, we skip it, call <code>expr()</code> to
-        parse everything inside, and expect a closing parenthesis. That call back
-        to <code>expr</code> is the recursion that lets parentheses nest as deep
-        as you like, and it carries us from the bottom of the grammar back to
-        the top.
+        parse everything inside, and expect a closing parenthesis. That call
+        back to <code>expr</code> is the recursion that lets parentheses nest as
+        deep as you like, and it carries us from the bottom of the grammar back
+        to the top.
       </p>
 
       <h3>How this works?</h3>
@@ -430,7 +429,9 @@ factor -> number
             <td>
               <code>/^(\+|-)?[0-9]+\.?[0-9]*$/</code>
             </td>
-            <td>A decimal number with an optional sign and optional fraction</td>
+            <td>
+              A decimal number with an optional sign and optional fraction
+            </td>
           </tr>
           <tr>
             <td>
@@ -453,9 +454,7 @@ factor -> number
 
       <h2>Your turn</h2>
 
-      <p>
-        The best way to make this stick is to experiment with it:
-      </p>
+      <p>The best way to make this stick is to experiment with it:</p>
 
       <Callout type="tip">
         <p>
@@ -495,7 +494,6 @@ factor -> number
           messages. Could you make them better?
         </p>
       </Callout>
-
     </>
   );
 }

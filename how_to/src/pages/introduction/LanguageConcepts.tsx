@@ -111,12 +111,11 @@ export default function LanguageConcepts() {
         phrase (+ a b) appears twice, a naive evaluation strategy will compute
         the same sum twice. An alternative strategy is to compute the sum once,
         save the result, and use the saved result the next time the phrase is
-        encountered. The alternative strategy does not change the meaning of
-        the program, but does change its use of resources; it reduces the number
-        of additions performed, but may require extra storage for the saved
-        result. Is the alternative strategy better? The answer depends on the
-        details of the evaluation model and the relative importance of time and
-        space.
+        encountered. The alternative strategy does not change the meaning of the
+        program, but does change its use of resources; it reduces the number of
+        additions performed, but may require extra storage for the saved result.
+        Is the alternative strategy better? The answer depends on the details of
+        the evaluation model and the relative importance of time and space.
       </p>
 
       <p>
