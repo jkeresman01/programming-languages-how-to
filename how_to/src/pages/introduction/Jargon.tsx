@@ -6,78 +6,60 @@ import PrecedenceDiagram from '../../components/Precedence';
 export default function Jargon() {
   return (
     <>
-      <h1>Introduction</h1>
+      <h1>Jargon</h1>
 
       <p>
-        Science is the pursuit of discovering things we don't know, while
-        engineering tends to be applying known techniques and methods to unknown
-        and known problems. In practice, this sometimes means doing the crappy
-        thing first: using a naive approach, getting it to work, listening to
-        the feedback, and iterating on it. As we do this, we gradually improve
-        the solution while expanding our toolbox of techniques, ways of
-        thinking, and understanding of the problem.
+        Science is the pursuit of things we don't know yet. Engineering is
+        applying known techniques to problems, known and unknown alike. In
+        practice, that often means doing the crappy thing first: take the naive
+        approach, get it working, listen to what it tells you and iterate. Each
+        round improves the solution and grows your toolbox.
       </p>
 
       <p>
-        The trick is finding the right balance between understanding and
-        productivity. If you don't dig deeper into your understanding when you
-        need to, you'll make wrong decisions. But if you always dig deeper,
-        you'll never get anything done.
+        The trick is balancing understanding against productivity. If you never
+        dig deeper, you'll make wrong decisions. If you always dig deeper,
+        you'll never ship anything. This chapter is a deliberate stop to dig:
+        the handful of ideas we need before we write a single line of our own
+        language.
+      </p>
+
+      <h2>A game with two kinds of pieces</h2>
+
+      <p>
+        The easiest way to understand a context-free grammar is to treat it as a
+        game. The rules, called <strong>productions</strong>, tell you how one
+        thing can be rewritten as other things. Each production has a head (its
+        name) and a body (what it turns into). The pieces in a body come in just
+        two flavors:
       </p>
 
       <p>
-        The goal of this chapter to present techincs, concepts and methods, at
-        least those fundamental ones, that we need to understand before we can
-        create our own programming language,we will of course be led by love,
-        talk about "Statements" of intent and "Expressions" of feelings, there
-        is also this thing called "ExpressionStatement" which is quite fun, but
-        also nature, trees, parsing techniques, grammar, how do we represent the
-        code and some other boring stuff.
-      </p>
-
-      <h2>Context free grammars</h2>
-
-      <p>
-        A context-free grammar is a set of rules that defines how to generate or
-        analyze a set of sentences.
+        A <strong>terminal</strong> is a piece that stays put. In a syntactic
+        grammar the terminals are tokens from the scanner, such as{' '}
+        <code>if</code> or <code>1234</code>. They are called terminals because
+        they're end points: the game goes no further, you just produce that
+        symbol.
       </p>
 
       <p>
-        Each of those rules is called a production and has a head - its name and
-        a body, which describes what it generates. The body is simply a list of
-        symbols, which come in two forms: Terminals and Nonterminals.
+        A <strong>nonterminal</strong> is a piece that moves. It's a named
+        reference to another rule, and it means <strong>play</strong> that rule
+        and drop in whatever it produces.
       </p>
-
-      <p>
-        <strong>Terminal</strong> is simply a letter from the grammar's
-        alphabet, in context of syntactic grammar the terminals are individual
-        lexemes, tokens coming from the scanner, like <code>if</code> or{' '}
-        <code>1234</code>. They are called "terminals" in the sense of "end
-        point" because they don't lead to any further moves in this game, you
-        simply produce that one symbol.
-      </p>
-
-      <p>
-        <strong>Nonterminal</strong> is a named reference to another rule, which
-        means <strong>play</strong> that rule and insert whatever it produces
-        here.
-      </p>
-
-      <p>Here is a small example to clarify this shit: </p>
 
       <CodeBlock language="awk" code={`A -> B C D ...`} />
+
       <p>
-        The meaning of this production is that any A can be <i>"rewritten"</i>{' '}
-        as B C D... The symbol on the left-hand side (lhs), A, is called a
-        nonterminal ... it can be expanded further. The symbols on the
-        right-hand side can be nonterminals, more As, or terminals (can't be
-        expanded).
+        Read that as "any A may be rewritten as B C D". A is a nonterminal, so
+        it can keep expanding. B, C and D may be nonterminals too, including A
+        itself, or terminals that end the line.
       </p>
 
       <p>
         Here is a grammar for sentences like "the boy walks slowly" and "the
-        girl runs very quickly" (uppercase names are used for nonterminals and
-        lowercase names for terminals).
+        girl runs very quickly". Uppercase names are nonterminals, lowercase
+        names are terminals.
       </p>
 
       <CodeBlock
@@ -88,7 +70,7 @@ Nounphrase -> the girl
 Verbphrase -> Verb Modlist Adverb
 Verb -> runs
 Verb -> walks
-Modlist -> 
+Modlist ->
 Modlist -> very Modlist
 Adverb -> quickly
 Adverb -> slowly
@@ -110,74 +92,68 @@ Adverb -> slowly
         which it is the left side:{' '}
       </p>
 
-      <p>Here we have 2 options:</p>
-
-      <CodeBlock
-        language="awk"
-        code={`
-Nounphrase -> the boy
-Nounphrase -> the girl`}
-      />
-
-      <p>So we can rewrite this shit like this:</p>
-
       <CodeBlock
         language="awk"
         code={`Sentence -> Nounphrase Verbphrase
-        -> the girl Verbphrase`}
+         -> the girl Verbphrase`}
       />
 
       <p>
-        Now pick any nonterminal from the resulting right side (this time only{' '}
-        <code>Verbphrase</code> remains) and rewrite it by one of its
-        productions:{' '}
+        Only <code>Verbphrase</code> is left to move, so we rewrite that:
       </p>
 
       <CodeBlock
         language="awk"
         code={`Sentence -> Nounphrase Verbphrase
-        -> the girl Verbphrase
-        -> the girl Verb Modlist Adverb`}
+         -> the girl Verbphrase
+         -> the girl Verb Modlist Adverb`}
       />
 
-      <p>... continue rewriting this way until no more nonterminals remain.</p>
+      <p>
+        Keep going until every piece is a terminal. Watch <code>Modlist</code>:
+        it can produce <code>very Modlist</code> as many times as it likes
+        before it finally rewrites itself into nothing. That is recursion doing
+        what it does best, producing unbounded output from a finite rule.
+      </p>
 
       <CodeBlock
         language="awk"
         code={`Sentence -> Nounphrase Verbphrase
-        -> the girl Verbphrase
-        -> the girl Verb Modlist Adverb
-        -> the girl runs Modlist Adverb
-        -> the girl runs Adverb
-        -> the girl runs very quickly
-        -> the girl runs very very quickly
+         -> the girl Verbphrase
+         -> the girl Verb Modlist Adverb
+         -> the girl runs Modlist Adverb
+         -> the girl runs very Modlist Adverb
+         -> the girl runs very very Modlist Adverb
+         -> the girl runs very very Adverb
+         -> the girl runs very very quickly
 `}
       />
 
       <p>
-        The result is a sentence for the starting nonterminal. Here is the small
-        program to generate sentences in a grammar, starting from any specified
-        nonterminal.
+        A string produced this way is called a <strong>derivation</strong>,
+        because it was <i>derived</i> from the rules. If you'd like to play
+        without doing the clicking, here is a small AWK program that does it for
+        you. Save the productions in a file called <code>grammar</code>, then
+        run <code>echo Sentence | awk -f gen.awk</code>.
       </p>
 
       <CodeBlock
         language="awk"
-        code={`
-BEGIN {                                              # Read rules from grammar file
-    while(getline < "grammar" > 0) {
-        if($2 == "->") {
-            i = ++lhs[$1]                            # Count LHS
-            rhscnt[$1, i] = NF-2                     # How many in RHS
-            for(j = 3; j <= NF; j++)
-                rhslist[$1, i, j -2] = $j
-        } else 
+        code={`BEGIN {                                          # Read rules from grammar file
+    srand()
+    while ((getline < "grammar") > 0) {
+        if ($2 == "->") {
+            i = ++lhs[$1]                        # Count productions for this LHS
+            rhscnt[$1, i] = NF - 2               # How many symbols in this RHS
+            for (j = 3; j <= NF; j++)
+                rhslist[$1, i, j - 2] = $j
+        } else
             print "Illegal production: " $0
-        }
     }
 }
 
 {
-    if($1 in lhs) {                                  # Non terminal to expand
+    if ($1 in lhs) {                             # Nonterminal to expand
         gen($1)
         printf("\\n")
     } else {
@@ -185,12 +161,11 @@ BEGIN {                                              # Read rules from grammar f
     }
 }
 
-function gen(sym, i, j) {                             # Print random phrase derived from SYM
-    if(sym in lhs) {                                  # A nonterminal
+function gen(sym, i, j) {                        # Print random phrase derived from sym
+    if (sym in lhs) {                            # A nonterminal
         i = int(lhs[sym] * rand()) + 1
-        for(j = 1; j <= rhscnt[sym, i]; j++) {        # Expand RHS
+        for (j = 1; j <= rhscnt[sym, i]; j++)    # Expand RHS
             gen(rhslist[sym, i, j])
-        }
     } else {
         printf("%s ", sym)
     }
@@ -208,30 +183,26 @@ function gen(sym, i, j) {                             # Print random phrase deri
         game, you pick a rule and follow what it tells you to do.
       </p>
 
-      <p>
-        Which is all fun and games if you are interested in generating random
-        sentences which isn't very useful, so let's see something more
-        interesting.
-      </p>
+      <h2>Teaching a grammar about arithmetic</h2>
 
       <p>
-        Arithmetic expressions with the operators: +,-,/,* can be expressed with
-        a grammar like this:{' '}
+        Arithmetic with <code>+</code>, <code>-</code>, <code>*</code> and{' '}
+        <code>/</code> are a great starting example, because it forces us to deal
+        with precedence and associativity. Here is a grammar for it:
       </p>
 
       <CodeBlock
         language="awk"
-        code={`
- expr -> term
-         expr + term
-         expr - term
+        code={`expr   -> term
+        | expr + term
+        | expr - term
 
- term -> factor
-         term * factor
-         term / factor
+term   -> factor
+        | term * factor
+        | term / factor
 
- factor -> number
-            ( expr )
+factor -> number
+        | ( expr )
 `}
       />
 
@@ -251,14 +222,14 @@ function gen(sym, i, j) {                             # Print random phrase deri
         put me in great jeopardy for, you know, well being boring.
       </p>
 
-      <h3>Boring definitions</h3>
+      <h3>Two words you'll hear a lot</h3>
 
       <h4>Precedence</h4>
 
       <p>
         Precedence determines which operator is evaluated first in an expression
         containing a mixture of different operators, or in other words, we
-        evaluate this shit '*' and '/' before '+' and '-'
+        evaluate '*' and '/' before '+' and '-'.
       </p>
 
       <h4>Associativity</h4>
@@ -266,12 +237,12 @@ function gen(sym, i, j) {                             # Print random phrase deri
       <p>
         Associativity specifies whether sequences of operators with equal
         precedence group to the left or right, or in other words when an
-        operator is left-associative this shit:
+        operator is left-associative this:
       </p>
 
       <CodeBlock code={`5 - 3 + 1`} />
 
-      <p>is equal to this shit, or in other words we group to left:</p>
+      <p>is read as this:</p>
 
       <CodeBlock code={`(5 - 3) + 1`} />
 
@@ -282,6 +253,8 @@ function gen(sym, i, j) {                             # Print random phrase deri
       </p>
 
       <ParseTree />
+
+      <h2>From grammar to code</h2>
 
       <p>
         Here is the grammar from above turned into a working calculator in AWK.
@@ -301,14 +274,15 @@ function gen(sym, i, j) {                             # Print random phrase deri
         </p>
 
         <PrecedenceDiagram />
+
       </Callout>
 
       <CodeBlock
         language="awk"
         code={`NF > 0 {
-    gsub(/[+\\-*\\/()]/, " & ") 
-    nf = split($0, op)         
-    f = 1                     
+    gsub(/[+\\-*\\/()]/, " & ")
+    nf = split($0, op)
+    f = 1
     e = expr()
 
     if (f <= nf)
@@ -319,13 +293,12 @@ function gen(sym, i, j) {                             # Print random phrase deri
       />
 
       <p>
-        This runs once per input line. The <code>gsub</code> puts spaces around
-        every operator and parenthesis so that <code>split</code> can chop the
-        line into tokens, stored in <code>op[1]</code>, <code>op[2]</code> and
-        so on. The variable <code>f</code> is our position in that token list.
-        We call <code>expr()</code>, and if there are tokens left over
-        afterwards the input wasn't a valid expression, otherwise we print the
-        result.
+        The <code>gsub</code> puts spaces around every operator and parenthesis
+        so that <code>split</code> can cut the line into tokens, stored in{' '}
+        <code>op[1]</code>, <code>op[2]</code> and so on. The variable{' '}
+        <code>f</code> is our position in that list. If tokens are left over
+        after <code>expr()</code> returns, the input wasn't a valid expression.
+        Otherwise, we print the result.
       </p>
 
       <CodeBlock
@@ -340,12 +313,11 @@ function gen(sym, i, j) {                             # Print random phrase deri
 
       <p>
         The rule <code>expr -&gt; expr + term</code> refers to itself on the
-        left, and a recursive descent parser can't do that directly, it would
-        call itself forever. The trick is to turn that recursion into a loop:
-        parse one <code>term</code>, then as long as the next token is{' '}
-        <code>+</code> or
-        <code>-</code>, consume it and parse another <code>term</code>. The loop
-        also gives us left associativity for free.
+        left, and a recursive descent parser can't follow that directly. It would
+        call itself forever without consuming a single token. The fix is to turn
+        the recursion into a loop: parse one <code>term</code>, then, as long as
+        the next token is <code>+</code> or <code>-</code>, consume it and parse
+        another. The loop also gives us left associativity for free.
       </p>
 
       <CodeBlock
@@ -359,12 +331,12 @@ function gen(sym, i, j) {                             # Print random phrase deri
       />
 
       <p>
-        Exactly the same shape one level down, for <code>*</code> and{' '}
-        <code>/</code>, calling <code>factor</code> instead. This is where
-        precedence comes from: <code>expr</code> only ever sees whole terms, so
-        multiplication and division are always grouped before addition and
-        subtraction. No precedence table needed, the layering of the grammar is
-        the precedence.
+        The same shape, one level down, with <code>*</code> and <code>/</code>{' '}
+        and <code>factor</code>. This is where precedence comes from.{' '}
+        <code>expr</code> only ever sees whole terms, so multiplication and
+        division are always grouped first. There's no precedence table anywhere
+        in this program, because the layering of the grammar <i>is</i> the
+        table.
       </p>
 
       <CodeBlock
@@ -385,9 +357,42 @@ function gen(sym, i, j) {                             # Print random phrase deri
       />
 
       <p>
-        A string matching pattern <code>/r/</code> matches the current input
-        line if the line contains at least one substring matched by{' '}
-        <code>r</code>.
+        If the current token looks like a number, we return it and move on. If
+        it's an opening parenthesis, we skip it, call <code>expr()</code> to
+        parse everything inside, and expect a closing parenthesis. That call back
+        to <code>expr</code> is the recursion that lets parentheses nest as deep
+        as you like, and it carries us from the bottom of the grammar back to
+        the top.
+      </p>
+
+      <h3>How this works?</h3>
+
+      <p>
+        Here is the parser's path for <code>1 + 2 * 3</code>. Indentation shows
+        how deep in the grammar we are. Notice that the multiplication finishes
+        before the addition does:
+      </p>
+
+      <CodeBlock
+        code={`expr
+  term
+    factor            -> 1
+  sees +, consumes it
+  term
+    factor            -> 2
+    sees *, consumes it
+    factor            -> 3
+    term returns 2 * 3 = 6
+  expr returns 1 + 6 = 7`}
+      />
+
+      <h3>A quick detour: pattern matching in AWK</h3>
+
+      <p>
+        The number check in <code>factor</code> uses an AWK regular expression.
+        A pattern <code>/r/</code> matches the current input line if the line
+        contains at least one substring matched by <code>r</code>. A few
+        patterns for numbers:
       </p>
 
       <table className="doc-table">
@@ -414,45 +419,82 @@ function gen(sym, i, j) {                             # Print random phrase deri
           </tr>
           <tr>
             <td>
-              <code>/^[0-9]{3}$/</code>
+              <code>{'/^[0-9]{3}$/'}</code>
             </td>
-            <td>Also exactly three digits</td>
+            <td>
+              Also exactly three digits (interval expressions like{' '}
+              <code>{'{3}'}</code> aren't supported by every AWK)
+            </td>
           </tr>
           <tr>
             <td>
               <code>/^(\+|-)?[0-9]+\.?[0-9]*$/</code>
             </td>
-            <td>
-              A decimal number with an optional sign and optional fraction
-            </td>
+            <td>A decimal number with an optional sign and optional fraction</td>
           </tr>
           <tr>
             <td>
-              <code>/^[+|-]?[0-9]+[.]?[0-9]*$/</code>
+              <code>/^[+-]?[0-9]+[.]?[0-9]*$/</code>
             </td>
             <td>
-              also, a decimal number with an optional sign and optional fraction
+              The same thing, with the sign and the dot written as bracket
+              expressions
             </td>
           </tr>
         </tbody>
       </table>
 
       <p>
-        Any regular <i>expression</i> enclosed in slashes can be used as the
-        right-hand operand of a matching operator.
+        A regular expression in slashes can also be the right-hand operand of a
+        matching operator, which is handy for testing a single field:
       </p>
 
       <CodeBlock language="awk" code={`$2 !~ /^[0-9]+$/`} />
 
+      <h2>Your turn</h2>
+
       <p>
-        Or in plain english, if the current token looks like a number we return
-        it and move on. If it's an opening parenthesis skip it, call{' '}
-        <code>expr()</code> again to parse everything inside, and then expect a
-        closing parenthesis. That call back to
-        <code>expr</code> is the recursion that lets parentheses nest as deep as
-        you like, and it's what takes us from the bottom of the grammar back up
-        to the top.
+        The best way to make this stick is to experiment with it:
       </p>
+
+      <Callout type="tip">
+        <p>
+          <strong>1. Add exponentiation.</strong> Give <code>^</code> higher
+          precedence than <code>*</code>, and make it right-associative, so that{' '}
+          <code>2 ^ 3 ^ 2</code> means <code>2 ^ (3 ^ 2)</code>. Hint: add a new
+          function between <code>term</code> and <code>factor</code>, and let it
+          call itself recursively instead of looping.
+        </p>
+
+        <CodeBlock
+          language="awk"
+          code={`function power(e) {
+    e = factor()
+    if (op[f] == "^") {
+        f++
+        e = e ^ power()
+    }
+    return e
+}`}
+        />
+
+        <p>
+          Then change <code>term</code> to call <code>power()</code> instead of{' '}
+          <code>factor()</code>. Notice why a loop gave us left associativity
+          and recursion gives us right associativity.
+        </p>
+
+        <p>
+          <strong>2. Add unary minus.</strong> Make <code>-3 + 4</code> work.
+          Where in the grammar does it belong, and why there?
+        </p>
+
+        <p>
+          <strong>3. Break it on purpose.</strong> Feed the parser{' '}
+          <code>(1 + 2</code> and <code>1 + * 2</code> and read the error
+          messages. Could you make them better?
+        </p>
+      </Callout>
     </>
   );
 }

@@ -82,7 +82,7 @@ export default function PhasesOfCompiler() {
         the values of their subnodes. Then the root of the tree stands for <code>4 + 2 *
         3 = 10</code>. But there are many other possible meanings for this tree. If *
         stands for exponentiation rather than multiplication, the meaning changes,
-        if the numerals 4, 2, 3 are in decimal notation, the meaning changes, if odd
+        if the numerals 4, 2, 3 are in binary notation, the meaning changes, if odd
         integers stand for truth value true and odd integers stand for truth value
         false the meaning changes. This tree could even represent arbitrary encoding
         for a particular object of interest, such as a person or a book.
