@@ -1,5 +1,6 @@
 import CodeBlock from '../../components/CodeBlock';
 import Callout from '../../components/Callout';
+import CompilationPipeline from '../../components/CompilationPipeline';
 
 export default function InterpretersVsCompilers() {
   return (
@@ -207,16 +208,28 @@ export default function InterpretersVsCompilers() {
 
       <h3>Generally speaking...</h3>
 
-      <p>
-        Okay, okay this all looking language wise, but if we speak generaly,
-        compilation leads to better performance. In general a decision made at
-        compile time is decision that does not need to be made at runtime. For
-        example if the compiler can gurantee that certain variable will lie at
-        location 49378, it can generate machine language instructions that
-        access this location whenever the source code refers to this variable,
-        by contrast interpreter may need to look that variable up in a table
-        every time it is accessed.
+      <p>In addition to a compiler, several other programs may be required to create
+      an executable target program. A source program may be divided into modules
+      stored in separate files. The task of collecting the source program is sometimes
+      entrusted to a seprate program, called a preprocesor. The preprocessor may also 
+      expand shorthands, called macros, into source language statements.
       </p>
+
+      <p>The modified source program is then fed to a compiler. The compiler may
+      produce an assembly-language program as its output, because assembly language
+      is easier to produce as output and is easier to debug. The assembly language is
+      than processed by a program called assembler that produces relocatable machine
+      machine code as its output.</p>
+
+      <p> Large programs are often compiled in pieces, so the relocatable machine code
+      may have to be linked together with other relocatable object files and library
+      files into the code that actually runs on the machine. The linker resolves
+      external memory addresses, where the code in one file may refer to a location in
+      antoher file. The loader than puts together all of the executable object files
+      into memory for execution.</p>
+
+      <CompilationPipeline />
+
     </>
   );
 }
